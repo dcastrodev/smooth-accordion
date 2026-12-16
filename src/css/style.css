@@ -1,0 +1,155 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+
+html{
+  height: 100%;
+}
+
+:root{
+    /*--- Aumentar altura caixa resposta mexa aqui ---*/
+  --altura: 60px;
+}
+
+
+
+body{
+  min-height: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: #000;
+  font-family: sans-serif;
+}
+
+#logo{
+  position: fixed;
+  width: 80px;
+  aspect-ratio: 1/1;
+  right: 0;
+  z-index: 10;
+  bottom: 50px;
+  cursor: pointer;
+}
+
+#logo #image-logo{
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  background: #fff url("../image/global-logo.png") no-repeat center;
+  filter: contrast(1.2);
+  background-size: 85%;
+}
+
+#logo::before{
+  content: 'GLOBAL IMPORTS';
+  position: absolute;
+  width: 160px;
+  padding: 16px;
+  right: -140%;
+  top: 50%;
+  background: #212D4A;
+  transform: translateY(-50%);
+  border-radius: 10px;
+  font-style:oblique;
+  font-size: 15px;
+  text-shadow: 2px 2px 5px #000;
+  box-shadow: 0px 0px 0px 2px #000;
+  color: #fff;
+  transition: 0.8s;
+}
+
+#logo:hover::before{
+  right: 65%;
+}
+
+.perguntas{
+  width: 600px;
+}
+
+ h3{
+  align-self: start;
+  font-size: 18px;
+  margin-top: 120px;
+  margin-bottom: 18px;
+  color: #fff;
+}
+
+.faqlist > li{
+  margin-bottom: 7px;
+  color: #fff;
+  list-style: none;
+  font-weight: 100;
+}
+
+.faqlist li .pergunta{
+  width: 100%;
+  height: 70px;
+  cursor: pointer;
+  background-color: #2D2D2D;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  user-select: none;
+  font-size: 18px;
+  padding: 0 25px;
+  transition: 0.2s;
+}
+
+.pergunta span::before{
+  content: '+';
+}
+
+.pergunta span{
+  font-family: 'Roboto', sans-serif;
+  display: inline-block;
+  font-size: 40px;
+  font-weight: 300;
+  transition: 0.2s;
+}
+
+span.aberto{
+  rotate: 45deg;
+}
+
+.faqlist li .pergunta:hover{
+  background-color: #444444;
+}
+
+.faqlist li .resposta{
+  width: 100%;
+  min-height: 0px;
+  margin-top: 1px;
+  background-color: #2D2D2D;
+  transition: 0.3s;
+  z-index: -10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+
+}
+
+.faqlist li .resposta .contentR{
+  position: absolute;
+  font-size: 17px;
+  padding: 0 30px;
+}
+
+.faqlist .contentR ul{
+  list-style-position: inside;
+  margin-left: 30px;
+  margin-top: 20px;
+}
+
+.perguntas li .resposta.ativo{
+  min-height: var(--altura);
+}
+
+
+
